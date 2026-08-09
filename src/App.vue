@@ -1,13 +1,7 @@
 <script setup>
-const message = 'Hello Vue!'
+import Todo from './pages/Todo.vue'
 </script>
 
 <template>
-  <h1>{{ message }}</h1>
+  <Todo />
 </template>
-
-<style scoped>
-h1 {
-  color: #42b883;
-}
-</style>
