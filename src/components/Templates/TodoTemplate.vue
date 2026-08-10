@@ -1,10 +1,12 @@
 <script setup>
 import { ref, computed } from 'vue'
-// import AddTodo from '../Organisms/AddTodo.vue'
+import AddTodo from '../Organisms/AddTodo.vue'
 import TodoList from '../Organisms/TodoList.vue'
-import { INIT_TODO_LIST } from '../../constants/data'
+import { INIT_TODO_LIST, INIT_UNIQUE_ID } from '../../constants/data'
 
 const originTodoList = ref(INIT_TODO_LIST)
+const addInputValue = ref('')
+const uniqueId = ref(INIT_UNIQUE_ID)
 const searchKeyword = ref('')
 
 const showTodoList = computed(() => {
@@ -14,6 +16,21 @@ const showTodoList = computed(() => {
     return todo.title.match(regexp)
   })
 })
+
+const handleAddTodo = (e) => {
+  if (e.key === 'Enter' && addInputValue.value.trim() !== '') {
+    const nextUniqueId = uniqueId.value + 1
+    originTodoList.value.push({
+      id: nextUniqueId,
+      title: addInputValue.value.trim()
+    })
+
+    // 裁判IDを更新
+    uniqueId.value = nextUniqueId
+    // todo追加後、入力値をセット
+    addInputValue.value = ''
+  }
+}
 
 const handleDeleteTodo = (targetId, targetTitle) => {
   if (window.confirm(`「${targetTitle}」を削除しますか？`)) {
@@ -30,7 +47,9 @@ const handleDeleteTodo = (targetId, targetTitle) => {
     <h1 class="title">Todo List</h1>
   </div>
   <!-- Todo 追加エリア   -->
-  <section class="common">AddTodo</section>
+  <section class="common">
+    <AddTodo v-model:addInputValue="addInputValue" :onAddTodo="handleAddTodo" />
+  </section>
   <!-- Todo フォームエリア -->
   <section class="common">FormTodo</section>
   <!-- Todo 一覧表示エリア   -->
